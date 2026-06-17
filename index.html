@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Profile Card</title>
+  <style>
+    /* Page layout and background styles */
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #0a0a0a;
+    }
+
+    /* Profile card container styling */
+    #profileCard {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      padding: 24px;
+      max-width: 320px;
+      text-align: center;
+    }
+
+    /* Active status modifier for the card */
+    #profileCard.active-status {
+      background-color: #0dee0d;
+    }
+
+    /* Profile image styling */
+    #profileImage {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 16px;
+    }
+
+    /* Profile name heading styling */
+    #profileName {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    /* Profile role subheading styling */
+    #profileRole {
+      margin: 8px 0;
+      color: #1d1c1c;
+      font-size: 1rem;
+    }
+
+    /* Profile bio paragraph styling */
+    #profileBio {
+      margin: 0 0 20px;
+      color: #0a0a0a;
+      line-height: 1.5;
+    }
+
+    /* Button styling for all action buttons */
+    button {
+      display: block;
+      width: 100%;
+      padding: 10px 14px;
+      margin: 6px 0;
+      border: none;
+      border-radius: 6px;
+      background-color: #007bff;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+
+
+<body>
+  <!-- Profile card wrapper for the dynamic user profile -->
+  <main id="profileCard">
+    <!-- Profile image placeholder -->
+    <img id="profileImage" src="https://placehold.co/100x100" alt="Profile Image" />
+    <!-- Profile name display -->
+    <h1 id="profileName">John Doe</h1>
+    <!-- Profile role display -->
+    <h2 id="profileRole">Software Developer</h2>
+    <!-- Profile bio description -->
+    <p id="profileBio">Passionate about coding and learning new technologies.</p>
+    <!-- Buttons for interactive profile updates -->
+    <button id="updateNameBtn">Update Name</button>
+    <button id="updateRoleBtn">Update Role</button>
+    <button id="toggleStatusBtn">Toggle Active Status</button>
+    <button id="changeImageBtn">Change Image</button>
+  </main>
+
+  <script>
+    // Grab frequently used DOM elements once
+    const profileName = document.getElementById('profileName');
+    const profileRole = document.getElementById('profileRole');
+    const profileCard = document.getElementById('profileCard');
+    const profileImage = document.getElementById('profileImage');
+
+    // Update profile name when the Update Name button is clicked
+    document.getElementById('updateNameBtn').addEventListener('click', () => {
+      const newName = prompt('Enter a new name:', profileName.textContent);
+      if (newName !== null && newName.trim() !== '') {
+        profileName.textContent = newName.trim();
+      }
+    });
+
+    // Update profile role when the Update Role button is clicked
+    document.getElementById('updateRoleBtn').addEventListener('click', () => {
+      const newRole = prompt('Enter a new role:', profileRole.textContent);
+      if (newRole !== null && newRole.trim() !== '') {
+        profileRole.textContent = newRole.trim();
+      }
+    });
+
+    // Toggle the active status class on the profile card
+    document.getElementById('toggleStatusBtn').addEventListener('click', () => {
+      profileCard.classList.toggle('active-status');
+    });
+
+    // Change profile image source when the Change Image button is clicked
+    document.getElementById('changeImageBtn').addEventListener('click', () => {
+      const newImageUrl = prompt('Enter a new image URL:', profileImage.src);
+      if (newImageUrl !== null && newImageUrl.trim() !== '') {
+        profileImage.src = newImageUrl.trim();
+      }
+    });
+  </script>
+</body>
+</html>
